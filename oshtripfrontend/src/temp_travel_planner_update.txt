@@ -1,0 +1,36 @@
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    
+    try {
+      const response = await fetch('http://localhost:5000/api/generate-itinerary', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          destination: formData.destination,
+          startDate: formData.startDate?.toISOString().split('T')[0],
+          endDate: formData.endDate?.toISOString().split('T')[0],
+          budget: formData.budget[0],
+          travelers: parseInt(formData.travelers),
+          preferences: formData.preferences,
+          accommodation: formData.accommodation
+        })
+      });
+      
+      const itinerary = await response.json();
+      
+      if (itinerary.error) {
+        alert(`Error: ${itinerary.error}`);
+      } else {
+        // Pass both form data and itinerary to parent
+        onPlanGenerated({ ...formData, itinerary });
+      }
+    } catch (error) {
+      console.error('Error generating itinerary:', error);
+      alert('Failed to generate itinerary. Please try again.');
+    }
+    
+    setIsLoading(false);
+  };

@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+output/
+
+# Node.js
+oshtripfrontend/node_modules/
+oshtripfrontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
